@@ -291,7 +291,7 @@
 
     /* curtain swaying at the window edge */
     var cw=wn.w*0.22;
-    S.fillStyle='rgba(150,175,205,.22)';
+    S.fillStyle='rgba(158,182,212,.32)';
     S.beginPath();
     S.moveTo(wn.x+wn.w-cw*0.2,wn.y-W*0.012);
     for(var cy2=0;cy2<=10;cy2++){
@@ -308,8 +308,8 @@
 
     /* moonlight beam from window onto the table */
     var beam=S.createLinearGradient(wn.x,wn.y+wn.h,wn.x+wn.w*1.1,g.table.y+H*0.08);
-    beam.addColorStop(0,'rgba(150,190,235,.20)');
-    beam.addColorStop(0.6,'rgba(140,180,230,.09)');
+    beam.addColorStop(0,'rgba(158,198,240,.34)');
+    beam.addColorStop(0.6,'rgba(140,180,230,.14)');
     beam.addColorStop(1,'rgba(140,180,230,0)');
     S.fillStyle=beam;
     S.beginPath();
@@ -340,6 +340,11 @@
     fl.addColorStop(0,'#1e150e');fl.addColorStop(1,'#090604');
     S.fillStyle=fl;S.fillRect(0,tb.y+tb.h,W,H-tb.y-tb.h);
 
+    /* moonlight pool on the table under the window */
+    var mp=S.createRadialGradient(wn.x+wn.w*0.7,tb.y+tb.h*0.35,6,wn.x+wn.w*0.7,tb.y+tb.h*0.35,wn.w*0.95);
+    mp.addColorStop(0,'rgba(160,200,245,.20)');mp.addColorStop(1,'rgba(160,200,245,0)');
+    S.fillStyle=mp;S.fillRect(0,tb.y,W,tb.h);
+
     /* ---- the cage ---- */
     var cg=g.cage, r=cg.r, baseY=cg.baseY;
     var cH=Math.min(r*1.55,H*0.44);
@@ -347,11 +352,13 @@
     S.fillStyle='rgba(0,0,0,.45)';
     S.beginPath();S.ellipse(cg.cx,baseY+H*0.006,r*1.05,r*0.22,0,0,6.284);S.fill();
     /* base ring */
-    var baseG=S.createLinearGradient(0,baseY-r*0.12,0,baseY+r*0.10);
-    baseG.addColorStop(0,'#8d949c');baseG.addColorStop(1,'#3d434a');
+    var baseG=S.createLinearGradient(0,baseY-r*0.10,0,baseY+r*0.07);
+    baseG.addColorStop(0,'#6f767e');baseG.addColorStop(0.5,'#4a5058');baseG.addColorStop(1,'#2b3037');
     S.fillStyle=baseG;
-    S.beginPath();S.ellipse(cg.cx,baseY,r,r*0.22,0,0,6.284);S.fill();
-    S.strokeStyle='rgba(20,26,32,.7)';S.lineWidth=1.5;S.stroke();
+    S.beginPath();S.ellipse(cg.cx,baseY,r*0.98,r*0.13,0,0,6.284);S.fill();
+    S.strokeStyle='rgba(16,20,26,.75)';S.lineWidth=1.4;S.stroke();
+    S.fillStyle='rgba(255,255,255,.10)';
+    S.beginPath();S.ellipse(cg.cx,baseY-r*0.05,r*0.70,r*0.06,0,0,6.284);S.fill();
 
     /* dome bars */
     var bars=13;
