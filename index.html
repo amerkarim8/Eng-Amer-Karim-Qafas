@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Amer Karim — قفص | قفص عصفور جانب الشبّاك بالليل</title>
+<meta name="description" content="قفص عصفور على ترابيزة جانب الشبّاك بالليل: دوس على القفص يغنّي العصفور، والسجل بيعدّ الغنوات. مشروع تفاعلي من Amer Karim.">
+<style>
+  :root{--ink:#eef2f7;--dim:#9aa8b8;--blue:#8fb8e0;--line:#222b36}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#070a0f;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+  header.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:rgba(7,10,15,.87);backdrop-filter:blur(9px);border-bottom:1px solid var(--line)}
+  .brand{font-weight:700;letter-spacing:.4px}
+  .brand small{display:block;font-weight:400;color:var(--dim);font-size:11px;letter-spacing:0}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav button{background:transparent;border:1px solid transparent;color:var(--dim);padding:6px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+  nav button:hover{color:var(--ink);border-color:var(--line)}
+  nav button.on{background:var(--blue);color:#08131d;font-weight:700}
+  main{max-width:1040px;margin:0 auto;padding:22px 18px 70px}
+  section{display:none;animation:fade .35s ease}
+  section.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(26px,5vw,40px);margin:8px 0 4px;letter-spacing:-.5px}
+  h2{font-size:clamp(19px,3.4vw,26px);margin:26px 0 8px}
+  p.lead{color:var(--dim);margin:0 0 16px;max-width:64ch}
+  .muted{color:var(--dim);font-size:14px}
+  .stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid #28323e;box-shadow:0 18px 44px rgba(0,0,0,.68)}
+  #scene{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+  .hud{position:absolute;inset-inline-start:12px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+  .hud span{background:rgba(7,10,15,.78);border:1px solid #2e3a48;padding:4px 10px;border-radius:999px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  button.act{background:#111821;border:1px solid #2e3a48;color:var(--ink);padding:9px 15px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+  button.act:hover{border-color:var(--blue);color:#fff}
+  button.act.primary{background:var(--blue);color:#08131d;border-color:var(--blue);font-weight:700}
+  .list{list-style:none;padding:0;margin:12px 0 0}
+  .list li{border-bottom:1px solid var(--line);padding:9px 2px;display:flex;gap:12px;align-items:baseline}
+  .list .t{color:var(--dim);font-size:12px;min-width:58px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0d141c}
+  .card h3{margin:0 0 6px;font-size:15px;color:var(--blue)}
+  .card p{margin:0;color:var(--dim);font-size:13.5px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:var(--dim);font-size:13px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:86vw;background:#e8f0f8;color:#0b1420;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:60}
+  .toast.on{opacity:1;transform:none}
+  @media (max-width:560px){header.top{padding:10px 12px}nav button{padding:5px 9px;font-size:12px}main{padding:16px 12px 60px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Eng Amer Karim<small>قفص · جانب الشبّاك</small></div>
+  <nav>
+    <button data-go="s-cage" class="on">القفص</button>
+    <button data-go="s-song">الغنوة</button>
+    <button data-go="s-log">السجل</button>
+    <button data-go="s-about">عن الموقع</button>
+  </nav>
+</header>
+<main>
+  <section id="s-cage" class="on">
+    <h1>قفص</h1>
+    <p class="lead">قفص عصفور على ترابيزة جانب الشبّاك، في أوضة في نص الليل. دوس على القفص يغنّي العصفور ويرفرف. السجل بيكتب غنوة واحدة لكل دوسة، والعدّاد لازم يطابق عدد الغنوات اللي حصلت فعلًا.</p>
+    <div class="stage">
+      <canvas id="scene" width="1040" height="520" aria-label="قفص عصفور جانب الشبّاك بالليل"></canvas>
+      <div class="hud">
+        <span id="hudSongs">غنوات: 0</span>
+        <span id="hudLast">آخر غنوة: —</span>
+        <span id="hudMood">العصفور: ساكت</span>
+      </div>
+    </div>
+    <div class="row">
+      <button class="act primary" id="btnSing">خلّيه يغنّي</button>
+      <button class="act" id="btnLight">اقفل نور الأوضة</button>
+      <button class="act" id="btnSound">شغّل الصوت</button>
+    </div>
+    <p class="muted" id="hint">دوس جوّه القفص نفسه، أو استخدم الزرار. الصوت بيرنّ لوحده لما تشغّله.</p>
+  </section>
+  <section id="s-song">
+    <h1>الغنوة</h1>
+    <p class="lead">كل دوسة = غنوة واحدة. الغنوة بتتكتب في السجل في نفس اللحظة، والعدّاد بيزيد واحد.</p>
+    <div class="cards">
+      <div class="card"><h3>العدّاد</h3><p>عدد الغنوات اللي حصلت فعلًا من أول ما فتحت الصفحة، مش عدد الدوسات على الزرار لو الدوسة ما وصلتش للقفص.</p></div>
+      <div class="card"><h3>آخر غنوة</h3><p>وقت آخر غنوة بالساعة والدقيقة، وبيتكتب من نفس الحالة اللي بتقرا منها العدّاد.</p></div>
+      <div class="card"><h3>السجل</h3><p>سطر واحد لكل غنوة، فيه رقم الغنوة والعدد الكلي في اللحظة دي.</p></div>
+    </div>
+  </section>
+  <section id="s-log">
+    <h1>السجل</h1>
+    <p class="lead">كل غنوة وكل مرة تطفي أو تولّع النور بتتكتب هنا.</p>
+    <p class="muted" id="logCount">سطور السجل: 0</p>
+    <ul class="list" id="logList"><li class="muted" id="logEmpty">لسه العصفور ما غنّاش.</li></ul>
+    <div class="row"><button class="act" id="btnWipe">امسح السجل</button></div>
+  </section>
+  <section id="s-about">
+    <h1>عن الموقع</h1>
+    <p class="lead">الموقع ده HTML و CSS و JavaScript بس، من غير مكتبات ومن غير صور. الشبّاك والستارة والقفص والعصفور كله مرسوم على canvas.</p>
+    <p class="muted">عمل: Eng Amer Karim.</p>
+    <div class="cards">
+      <div class="card"><h3>ليه قفص؟</h3><p>لأن صوت العصفور في نص الليل حاجة نادرة، ولما تسمعه بتحس إن الأوضة فيها حد تاني صاحي.</p></div>
+      <div class="card"><h3>إزاي بيشتغل</h3><p>الغنوة بتحرّك جناح العصفور ومنقاره لفترة قصيرة، والعدّاد بيسجّل الغنوة مرة واحدة في أولها.</p></div>
+      <div class="card"><h3>الأرقام</h3><p>العدّاد وآخر غنوة والسجل كله من نفس الحالة.</p></div>
+    </div>
+    <footer>Eng Amer Karim — قفص. اتعمل بإيد، من غير صور ولا قوالب.</footer>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var cv=$('scene'), S=cv.getContext('2d');
+  var t=0,last=0, lightOn=true, soundOn=false;
+  var songs=0, lastSong='—', singing=0, log=[], stars=[], motes=[];
+
+  function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._h);toast._h=setTimeout(function(){el.classList.remove('on');},1700);}
+  function clock(){var d=new Date(),h=d.getHours(),m=d.getMinutes();return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;}
+  function rr(x,y,w,h,r){S.beginPath();S.moveTo(x+r,y);S.arcTo(x+w,y,x+w,y+h,r);S.arcTo(x+w,y+h,x,y+h,r);S.arcTo(x,y+h,x,y,r);S.arcTo(x,y,x+w,y,r);S.closePath();}
+
+  function resize(){
+    var w=cv.clientWidth||1040;
+    var h=Math.max(340,Math.min(580,Math.round(w*0.52)));
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px';
+    S.setTransform(dpr,0,0,dpr,0,0);
+    cv._w=w; cv._h=h;
+    stars=[];
+    for(var i=0;i<28;i++)stars.push({x:Math.random(),y:Math.random(),r:0.6+Math.random()*1.3,ph:Math.random()*6});
+    motes=[];
+    for(var j=0;j<16;j++)motes.push({x:Math.random(),y:Math.random(),v:0.0002+Math.random()*0.0004,a:0.04+Math.random()*0.10});
+  }
+
+  function geo(){
+    var W=cv._w,H=cv._h;
+    var win={x:W*0.06,y:H*0.10,w:W*0.34,h:H*0.46};
+    var cage={cx:W*0.60,baseY:H*0.70,r:Math.min(W*0.13,H*0.30)};
+    return {W:W,H:H,floorY:H*0.84,
+      win:win,
+      table:{x:W*0.5,y:H*0.70,w:W*1.04,h:H*0.13},
+      cage:cage,
+      cup:{x:W*0.84,y:H*0.70}};
+  }
+
+  /* ---------- sound ---------- */
+  var AC=null,master=null;
+  function initSound(){
+    if(AC) return;
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    master=AC.createGain(); master.gain.value=0.0; master.connect(AC.destination);
+  }
+  function chirp(){
+    if(!AC||!soundOn) return;
+    var notes=[2100,2600,2400,3000,2500,2200];
+    notes.forEach(function(f,i){
+      var o=AC.createOscillator(), g=AC.createGain();
+      o.type='sine';
+      var st=AC.currentTime+i*0.085;
+      o.frequency.setValueAtTime(f,st);
+      o.frequency.exponentialRampToValueAtTime(f*1.25,st+0.05);
+      g.gain.setValueAtTime(0.0,st);
+      g.gain.linearRampToValueAtTime(0.09,st+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,st+0.075);
+      o.connect(g); g.connect(master); o.start(st); o.stop(st+0.09);
+    });
+  }
+  function roomTone(on){
+    if(!AC||!soundOn) return;
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type='sine'; o.frequency.value=on?320:220;
+    g.gain.setValueAtTime(0.04,AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.22);
+    o.connect(g); g.connect(master); o.start(); o.stop(AC.currentTime+0.23);
+  }
+
+  /* ---------- numbers + log ---------- */
+  function paintHud(){
+    $('hudSongs').textContent='غنوات: '+songs;
+    $('hudLast').textContent='آخر غنوة: '+lastSong;
+    $('hudMood').textContent='العصفور: '+(singing>0?'بيغنّي':'ساكت');
+  }
+  function paintLog(){
+    $('logCount').textContent='سطور السجل: '+log.length;
+    var ul=$('logList');
+    if(!log.length){ul.innerHTML='<li class="muted" id="logEmpty">لسه العصفور ما غنّاش.</li>';return;}
+    ul.innerHTML='';
+    for(var i=log.length-1;i>=0;i--){
+      var li=document.createElement('li');
+      var sp=document.createElement('span'); sp.className='t'; sp.textContent=log[i].t;
+      var tx=document.createElement('span'); tx.textContent=log[i].m;
+      li.appendChild(sp); li.appendChild(tx); ul.appendChild(li);
+    }
+  }
+  function addLog(m){ log.push({t:clock(),m:m}); paintLog(); }
+
+  function sing(){
+    songs++;
+    singing=2.4;
+    lastSong=clock();
+    paintHud();
+    chirp();
+    addLog('غنوة رقم '+songs+' — إجمالي الغنوات '+songs+'.');
+  }
+  function toggleLight(){
+    lightOn=!lightOn;
+    $('btnLight').textContent=lightOn?'اقفل نور الأوضة':'ولّع نور الأوضة';
+    roomTone(lightOn);
+    addLog((lightOn?'ولّعت':'قفلت')+' نور الأوضة — غنوات '+songs+'.');
+  }
+  function toggleSound(){
+    initSound();
+    soundOn=!soundOn;
+    master.gain.setTargetAtTime(soundOn?0.45:0.0,AC.currentTime,0.12);
+    $('btnSound').textContent=soundOn?'اقفل الصوت':'شغّل الصوت';
+    if(soundOn) chirp();
+  }
+
+  /* ---------- drawing ---------- */
+  function drawBird(cx,cy,s,flap){
+    S.save();S.translate(cx,cy);S.scale(s,s);
+    /* tail */
+    S.fillStyle='#c9a15a';
+    S.beginPath();S.moveTo(-9,2);S.lineTo(-22,8);S.lineTo(-20,-1);S.closePath();S.fill();
+    /* body */
+    var bg=S.createLinearGradient(0,-10,0,12);
+    bg.addColorStop(0,'#e8c67d');bg.addColorStop(1,'#a87f3f');
+    S.fillStyle=bg;
+    S.beginPath();S.ellipse(0,0,13,10,0,0,6.284);S.fill();
+    /* head */
+    S.beginPath();S.arc(11,-7,7.5,0,6.284);S.fill();
+    /* beak */
+    S.fillStyle='#d9a24a';
+    S.beginPath();S.moveTo(17,-8);S.lineTo(25,-5);S.lineTo(17,-3);S.closePath();S.fill();
+    /* eye */
+    S.fillStyle='#241a10';
+    S.beginPath();S.arc(13,-9,1.7,0,6.284);S.fill();
+    /* wing */
+    var wy=-2+flap*6;
+    S.fillStyle='#c9a15a';
+    S.beginPath();
+    S.moveTo(-2,-4);
+    S.quadraticCurveTo(-14,wy-8,-16,wy+4);
+    S.quadraticCurveTo(-6,wy+2,-2,-4);
+    S.closePath();S.fill();
+    S.strokeStyle='rgba(120,90,40,.6)';S.lineWidth=1;
+    S.beginPath();S.moveTo(-4,-3);S.lineTo(-14,wy+1);S.stroke();
+    S.restore();
+  }
+
+  function drawScene(dt){
+    var g=geo(), W=g.W, H=g.H;
+    S.clearRect(0,0,W,H);
+
+    /* wall */
+    var wall=S.createLinearGradient(0,0,0,g.floorY);
+    wall.addColorStop(0,'#121a24');wall.addColorStop(0.6,'#182231');wall.addColorStop(1,'#0d141d');
+    S.fillStyle=wall;S.fillRect(0,0,W,g.floorY);
+
+    /* ---- window ---- */
+    var wn=g.win;
+    S.fillStyle='#0a1017';
+    rr(wn.x-W*0.012,wn.y-W*0.012,wn.w+W*0.024,wn.h+W*0.024,3);S.fill();
+    var sky=S.createLinearGradient(0,wn.y,0,wn.y+wn.h);
+    sky.addColorStop(0,'#0b1a33');sky.addColorStop(0.55,'#122a4a');sky.addColorStop(1,'#1b3a5c');
+    S.fillStyle=sky;
+    S.fillRect(wn.x,wn.y,wn.w,wn.h);
+    /* stars */
+    stars.forEach(function(st){
+      var sx=wn.x+st.x*wn.w, sy=wn.y+st.y*wn.h*0.8;
+      S.fillStyle='rgba(230,242,255,'+(0.35+0.45*Math.abs(Math.sin(t*0.9+st.ph)))+')';
+      S.beginPath();S.arc(sx,sy,st.r,0,6.284);S.fill();
+    });
+    /* moon */
+    S.fillStyle='rgba(226,238,255,.92)';
+    S.beginPath();S.arc(wn.x+wn.w*0.72,wn.y+wn.h*0.24,Math.min(W*0.030,H*0.058),0,6.284);S.fill();
+    S.fillStyle='rgba(200,220,245,.20)';
+    S.beginPath();S.arc(wn.x+wn.w*0.72,wn.y+wn.h*0.24,Math.min(W*0.052,H*0.100),0,6.284);S.fill();
+    /* distant roofs */
+    S.fillStyle='#08111c';
+    for(var rf=0;rf<5;rf++){
+      var rx=wn.x+wn.w*(rf*0.22), rw2=wn.w*0.26, rh=wn.h*(0.10+((rf*7)%4)*0.03);
+      S.fillRect(rx,wn.y+wn.h-rh,rw2,rh);
+    }
+    /* window frame */
+    S.strokeStyle='#2c3a49';S.lineWidth=Math.max(3,W*0.006);
+    S.strokeRect(wn.x,wn.y,wn.w,wn.h);
+    S.beginPath();S.moveTo(wn.x+wn.w*0.5,wn.y);S.lineTo(wn.x+wn.w*0.5,wn.y+wn.h);
+    S.moveTo(wn.x,wn.y+wn.h*0.45);S.lineTo(wn.x+wn.w,wn.y+wn.h*0.45);S.stroke();
+    /* sill */
+    S.fillStyle='#25313e';
+    S.fillRect(wn.x-W*0.02,wn.y+wn.h,W*0.40,H*0.014);
+
+    /* curtain swaying at the window edge */
+    var cw=wn.w*0.22;
+    S.fillStyle='rgba(150,175,205,.22)';
+    S.beginPath();
+    S.moveTo(wn.x+wn.w-cw*0.2,wn.y-W*0.012);
+    for(var cy2=0;cy2<=10;cy2++){
+      var yy=wn.y-W*0.012+(wn.h+W*0.024)*cy2/10;
+      var off=Math.sin(t*1.1+cy2*0.6)*W*0.012;
+      S.lineTo(wn.x+wn.w+cw*0.55+off,yy);
+    }
+    for(var cy3=10;cy3>=0;cy3--){
+      var yy2=wn.y-W*0.012+(wn.h+W*0.024)*cy3/10;
+      var off2=Math.sin(t*1.1+cy3*0.6)*W*0.008;
+      S.lineTo(wn.x+wn.w-cw*0.35+off2,yy2);
+    }
+    S.closePath();S.fill();
+
+    /* moonlight beam from window onto the table */
+    var beam=S.createLinearGradient(wn.x,wn.y+wn.h,wn.x+wn.w*1.1,g.table.y+H*0.08);
+    beam.addColorStop(0,'rgba(150,190,235,.20)');
+    beam.addColorStop(0.6,'rgba(140,180,230,.09)');
+    beam.addColorStop(1,'rgba(140,180,230,0)');
+    S.fillStyle=beam;
+    S.beginPath();
+    S.moveTo(wn.x,wn.y+wn.h*0.9);
+    S.lineTo(wn.x+wn.w,wn.y+wn.h*0.9);
+    S.lineTo(wn.x+wn.w*1.35,g.table.y+H*0.10);
+    S.lineTo(wn.x+wn.w*0.15,g.table.y+H*0.10);
+    S.closePath();S.fill();
+
+    /* room lamp (warm, top right) */
+    if(lightOn){
+      var lampG=S.createRadialGradient(W*0.92,-H*0.05,10,W*0.92,-H*0.05,H*1.15);
+      lampG.addColorStop(0,'rgba(255,226,170,.20)');
+      lampG.addColorStop(0.5,'rgba(255,220,160,.07)');
+      lampG.addColorStop(1,'rgba(255,220,160,0)');
+      S.fillStyle=lampG;S.fillRect(0,0,W,g.floorY);
+    }
+
+    /* table */
+    var tb=g.table;
+    S.fillStyle='rgba(0,0,0,.5)';S.fillRect(0,tb.y-H*0.012,W,H*0.018);
+    var wood=S.createLinearGradient(0,tb.y,0,tb.y+tb.h);
+    wood.addColorStop(0,'#6b4a2e');wood.addColorStop(0.3,'#4c3320');wood.addColorStop(1,'#281a0f');
+    S.fillStyle=wood;S.fillRect(0,tb.y,W,tb.h);
+    S.strokeStyle='rgba(20,12,6,.35)';S.lineWidth=1;
+    for(var gg=0;gg<6;gg++){var gy=tb.y+tb.h*(gg/6);S.beginPath();S.moveTo(0,gy);S.lineTo(W,gy+1);S.stroke();}
+    var fl=S.createLinearGradient(0,tb.y+tb.h,0,H);
+    fl.addColorStop(0,'#1e150e');fl.addColorStop(1,'#090604');
+    S.fillStyle=fl;S.fillRect(0,tb.y+tb.h,W,H-tb.y-tb.h);
+
+    /* ---- the cage ---- */
+    var cg=g.cage, r=cg.r, baseY=cg.baseY;
+    var cH=Math.min(r*1.55,H*0.44);
+    /* shadow on the table */
+    S.fillStyle='rgba(0,0,0,.45)';
+    S.beginPath();S.ellipse(cg.cx,baseY+H*0.006,r*1.05,r*0.22,0,0,6.284);S.fill();
+    /* base ring */
+    var baseG=S.createLinearGradient(0,baseY-r*0.12,0,baseY+r*0.10);
+    baseG.addColorStop(0,'#8d949c');baseG.addColorStop(1,'#3d434a');
+    S.fillStyle=baseG;
+    S.beginPath();S.ellipse(cg.cx,baseY,r,r*0.22,0,0,6.284);S.fill();
+    S.strokeStyle='rgba(20,26,32,.7)';S.lineWidth=1.5;S.stroke();
+
+    /* dome bars */
+    var bars=13;
+    S.lineCap='round';
+    for(var b=0;b<=bars;b++){
+      var fx=(b/bars)*2-1;
+      var bx=cg.cx+fx*r;
+      var topY=baseY-cH*Math.sqrt(Math.max(0,1-fx*fx))*0.98;
+      S.strokeStyle='rgba(196,206,216,.75)';
+      S.lineWidth=Math.max(1.1,W*0.0016);
+      S.beginPath();S.moveTo(bx,baseY);S.lineTo(bx,topY);S.stroke();
+    }
+    /* horizontal rings */
+    [0.30,0.60,0.86].forEach(function(fr){
+      var yy=baseY-cH*fr;
+      var half=r*Math.sqrt(Math.max(0,1-fr*fr));
+      S.strokeStyle='rgba(196,206,216,.55)';
+      S.lineWidth=Math.max(1,W*0.0014);
+      S.beginPath();S.ellipse(cg.cx,yy,half,half*0.20,0,0,6.284);S.stroke();
+    });
+    /* top cap + hook */
+    S.strokeStyle='rgba(210,220,230,.85)';S.lineWidth=Math.max(1.6,W*0.0022);
+    S.beginPath();S.arc(cg.cx,baseY-cH,Math.max(3,r*0.06),0,6.284);S.stroke();
+    S.beginPath();S.arc(cg.cx,baseY-cH-Math.max(5,r*0.10),Math.max(3,r*0.05),Math.PI*0.15,Math.PI*1.05);S.stroke();
+    /* little door */
+    S.strokeStyle='rgba(220,230,240,.55)';S.lineWidth=1.2;
+    rr(cg.cx-r*0.34,baseY-cH*0.62,r*0.42,cH*0.34,3);S.stroke();
+
+    /* perch */
+    var perY=baseY-cH*0.30;
+    S.strokeStyle='#8a6a3c';S.lineWidth=Math.max(2.4,H*0.006);
+    S.beginPath();S.moveTo(cg.cx-r*0.55,perY);S.lineTo(cg.cx+r*0.55,perY);S.stroke();
+
+    /* bird on the perch */
+    var flap=singing>0?Math.sin(t*26):Math.sin(t*2)*0.10;
+    var hop=singing>0?Math.abs(Math.sin(t*9))*H*0.010:0;
+    var bs=Math.max(0.55,Math.min(1.15,r/ (H*0.16)));
+    drawBird(cg.cx-r*0.06, perY-H*0.018-hop, bs, flap);
+    /* bird's own shadow inside the cage */
+    S.fillStyle='rgba(0,0,0,.20)';
+    S.beginPath();S.ellipse(cg.cx-r*0.06,baseY-r*0.02,bs*10,bs*3,0,0,6.284);S.fill();
+
+    /* cup next to the cage */
+    var cp=g.cup;
+    S.fillStyle='rgba(0,0,0,.45)';
+    S.beginPath();S.ellipse(cp.x,cp.y+2,W*0.016,H*0.007,0,0,6.284);S.fill();
+    S.fillStyle='#dfe6ee';
+    rr(cp.x-W*0.015,cp.y-H*0.040,W*0.030,H*0.040,3);S.fill();
+    S.strokeStyle='#c3ccd6';S.lineWidth=2;
+    S.beginPath();S.arc(cp.x+W*0.017,cp.y-H*0.022,W*0.009,-1.2,1.2);S.stroke();
+    S.fillStyle='rgba(60,70,82,.85)';
+    rr(cp.x-W*0.013,cp.y-H*0.036,W*0.026,H*0.005,2);S.fill();
+
+    /* dust in the moonlight */
+    motes.forEach(function(m){
+      m.y-=m.v; if(m.y<0)m.y=1;
+      S.fillStyle='rgba(200,225,255,'+(m.a*(lightOn?1.4:2.0))+')';
+      S.beginPath();S.arc(wn.x+m.x*wn.w*1.2,wn.y+m.y*wn.h*1.1,1.1,0,6.284);S.fill();
+    });
+  }
+
+  /* ---------- loop ---------- */
+  function loop(ts){
+    if(!last) last=ts;
+    var dt=Math.min(48,ts-last); last=ts;
+    t+=dt/1000;
+    if(singing>0){ singing-=dt/1000; if(singing<0)singing=0; paintHud(); }
+    try{ drawScene(dt); }catch(err){ window.__drawErr=String(err&&err.stack||err); }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- events ---------- */
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect();
+    var x=(e.clientX-r.left)*(cv._w/r.width);
+    var y=(e.clientY-r.top)*(cv._h/r.height);
+    var g=geo(), cg=g.cage;
+    var dx=Math.abs(x-cg.cx), dy=Math.abs(y-(cg.baseY-cg.r*0.8));
+    if(dx<cg.r*1.15 && y>cg.baseY-cg.r*2.0 && y<cg.baseY+cg.r*0.3){ sing(); }
+    else toast('دوس جوّه القفص نفسه');
+  });
+  $('btnSing').addEventListener('click',sing);
+  $('btnLight').addEventListener('click',toggleLight);
+  $('btnSound').addEventListener('click',toggleSound);
+  $('btnWipe').addEventListener('click',function(){log=[];paintLog();toast('السجل اتمسح — العدّاد زي ما هو');});
+  Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(x){x.classList.remove('on');});
+      Array.prototype.forEach.call(document.querySelectorAll('main section'),function(x){x.classList.remove('on');});
+      b.classList.add('on'); $(b.getAttribute('data-go')).classList.add('on');
+    });
+  });
+  window.addEventListener('resize',function(){resize();});
+
+  window.__qafas={state:function(){
+    return {songs:songs, hudSongs:parseInt($('hudSongs').textContent.replace(/\D/g,''),10),
+      lastSong:lastSong, hudLast:$('hudLast').textContent.replace('آخر غنوة: ',''),
+      singing:singing>0, light:lightOn,
+      logRows:$('logList').querySelectorAll('li').length,
+      logEntries:log.length,
+      logCount:parseInt($('logCount').textContent.replace(/\D/g,''),10)};
+  }};
+
+  resize(); paintHud(); paintLog(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
