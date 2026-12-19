@@ -308,8 +308,8 @@
 
     /* moonlight beam from window onto the table */
     var beam=S.createLinearGradient(wn.x,wn.y+wn.h,wn.x+wn.w*1.1,g.table.y+H*0.08);
-    beam.addColorStop(0,'rgba(158,198,240,.34)');
-    beam.addColorStop(0.6,'rgba(140,180,230,.14)');
+    beam.addColorStop(0,'rgba(158,198,240,.22)');
+    beam.addColorStop(0.6,'rgba(140,180,230,.08)');
     beam.addColorStop(1,'rgba(140,180,230,0)');
     S.fillStyle=beam;
     S.beginPath();
@@ -349,16 +349,16 @@
     var cg=g.cage, r=cg.r, baseY=cg.baseY;
     var cH=Math.min(r*1.55,H*0.44);
     /* shadow on the table */
-    S.fillStyle='rgba(0,0,0,.45)';
-    S.beginPath();S.ellipse(cg.cx,baseY+H*0.006,r*1.05,r*0.22,0,0,6.284);S.fill();
+    S.fillStyle='rgba(0,0,0,.40)';
+    S.beginPath();S.ellipse(cg.cx,baseY+H*0.010,r*0.92,r*0.10,0,0,6.284);S.fill();
     /* base ring */
-    var baseG=S.createLinearGradient(0,baseY-r*0.10,0,baseY+r*0.07);
-    baseG.addColorStop(0,'#6f767e');baseG.addColorStop(0.5,'#4a5058');baseG.addColorStop(1,'#2b3037');
+    var baseG=S.createLinearGradient(0,baseY-r*0.06,0,baseY+r*0.05);
+    baseG.addColorStop(0,'#4b525a');baseG.addColorStop(0.6,'#333941');baseG.addColorStop(1,'#1c2126');
     S.fillStyle=baseG;
-    S.beginPath();S.ellipse(cg.cx,baseY,r*0.98,r*0.13,0,0,6.284);S.fill();
-    S.strokeStyle='rgba(16,20,26,.75)';S.lineWidth=1.4;S.stroke();
-    S.fillStyle='rgba(255,255,255,.10)';
-    S.beginPath();S.ellipse(cg.cx,baseY-r*0.05,r*0.70,r*0.06,0,0,6.284);S.fill();
+    S.beginPath();S.ellipse(cg.cx,baseY,r*0.80,r*0.075,0,0,6.284);S.fill();
+    S.strokeStyle='rgba(10,14,18,.8)';S.lineWidth=1.4;S.stroke();
+    S.strokeStyle='rgba(190,205,220,.35)';S.lineWidth=1;
+    S.beginPath();S.ellipse(cg.cx,baseY-r*0.012,r*0.78,r*0.060,0,0,6.284);S.stroke();
 
     /* dome bars */
     var bars=13;
